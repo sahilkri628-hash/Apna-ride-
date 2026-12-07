@@ -579,5 +579,17 @@ class _ReadyDriverFlowScreenState extends State<ReadyDriverFlowScreen> {
       return;
     }
 
-    ApnaRideReadyStore.instance.addLogin(
-   
+  
+         ApnaRideReadyStore.instance.addLogin(
+        ReadyLoginRecord(
+          role: 'driver',
+          name: _nameCtrl.text.trim(),
+          phone: _phoneCtrl.text.trim(),
+          vehicleType: _vehicleType,
+          vehicleNumber: _vehicleNoCtrl.text.trim(),
+          loggedInAt: DateTime.now(),
+        ),
+      );
+      _msg('ड्राइवर लॉगिन सेव हो गया।');
+      }
+      

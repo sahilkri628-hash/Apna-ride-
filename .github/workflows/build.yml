@@ -18,6 +18,12 @@ jobs:
           flutter-version: '3.24.0'
           channel: 'stable'
 
+      - name: Ensure Android project files exist
+        run: |
+          if [ ! -d "android" ]; then
+            flutter create . --org com.apnaride --project-name apna_ride
+          fi
+
       - name: Get dependencies
         run: flutter pub get
 
